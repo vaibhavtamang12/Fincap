@@ -1,0 +1,7 @@
+# SQLite files
+*.db
+*.db-wal
+*.db-shm
+
+# Your data folder (recommended)
+data/

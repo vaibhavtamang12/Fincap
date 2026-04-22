@@ -1,0 +1,12 @@
+{
+  "uptime_hours": 0.1859,
+  "batches_processed": 1411,
+  "max_latency_ms": 120278.966,
+  "alerts_fired": 25,
+  "last_alert": {
+    "ts": "2026-04-22T19:55:17.796937+00:00",
+    "level": "WARNING",
+    "msg": "Schema/Constraint violation: ['High anomaly rate: 54.4%']"
+  },
+  "status": "healthy"
+}

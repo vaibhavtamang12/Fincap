@@ -1,0 +1,66 @@
+pipeline:
+  name: sp500_realtime
+  environment: development
+
+api:
+  base_url: https://query1.finance.yahoo.com
+  # Primary symbol kept for config validation — actual fetch loop uses SP500_SYMBOLS
+  symbol: "^GSPC"
+  polling_interval_sec: 60
+  max_retries: 3
+  timeout_sec: 15
+  # Concurrent workers for bulk symbol fetching
+  max_concurrent_fetches: 20
+  headers:
+    User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+database:
+  type: sqlite
+  sqlite_path: data/sp500_pipeline.db
+  performance:
+    cache_size_mb: 64
+    checkpoint_interval_min: 60
+
+stream:
+  max_queue_size: 500
+  backpressure_threshold: 350
+  adaptive_polling_enabled: true
+  base_polling_interval_sec: 60
+  market_hours:
+    open: "09:30"
+    close: "16:00"
+    tz: "America/New_York"   # NYSE hours
+
+features:
+  rolling_windows: [5, 15, 30]
+  prediction_horizon: 3
+  warmup_rows: 50
+
+ml:
+  anomaly_model: isolation_forest
+  train_window: 300
+  retrain_batch_threshold: 50
+  feature_cols:
+    - returns
+    - volatility_15
+    - volume_zscore
+    - price_dist_from_sma_max
+    - trend_direction
+  model_dir: data/models/
+
+storage:
+  retention:
+    bronze_days: 7
+    silver_days: 30
+    gold_days: 90
+  archive:
+    enabled: true
+    format: parquet
+    path: data/archive/
+  vacuum_on_startup: true
+
+monitoring:
+  log_level: INFO
+  log_dir: logs/
+  max_log_size_mb: 50
+  log_backup_count: 5
