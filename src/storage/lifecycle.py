@@ -10,7 +10,7 @@ class DataLifecycleManager:
     """Handles retention, archival, and storage optimization for time-series data."""
     
     LAYERS = {
-        "bronze_raw_data": "fetched_at",
+        "bronze_raw": "fetched_at",
         "silver_cleaned": "timestamp_utc",
         "gold_features": "timestamp_utc"
     }
@@ -37,7 +37,7 @@ class DataLifecycleManager:
 
         for table, date_col in self.LAYERS.items():
             layer_key = table.split("_")[0]
-            days = getattr(self.config.storage.retention, f"{layer_key}_days", 30)
+            days = self.config.storage.retention.get(f"{layer_key}_days", 30)
             cutoff = (now - timedelta(days=days)).isoformat()
 
             try:

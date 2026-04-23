@@ -57,7 +57,7 @@ class DataCleaner:
         )
         df = df[valid].copy()
 
-    # Impute
+        # Impute
         df["synthetic_fill"] = df[["open","high","low","close"]].isnull().any(axis=1)
         df[["open","high","low","close"]] = df[["open","high","low","close"]].ffill()
         df["volume"] = df["volume"].fillna(0).astype(int)
