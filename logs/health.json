@@ -1,12 +1,12 @@
 {
-  "uptime_hours": 0.3746,
-  "batches_processed": 4794,
+  "uptime_hours": 0.3786,
+  "batches_processed": 5114,
   "max_latency_ms": 65523.312,
-  "alerts_fired": 457,
+  "alerts_fired": 458,
   "last_alert": {
-    "ts": "2026-04-23T14:05:51.424271+00:00",
+    "ts": "2026-04-23T14:07:47.705954+00:00",
     "level": "WARNING",
-    "msg": "Schema/Constraint violation: [\"Null ratio exceeds 2%: 16.00% in 'trend_direction'\"]"
+    "msg": "Schema/Constraint violation: [\"Null ratio exceeds 2%: 19.05% in 'trend_direction'\"]"
   },
   "status": "healthy"
 }
